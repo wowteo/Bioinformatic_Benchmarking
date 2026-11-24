@@ -34,4 +34,4 @@ diff_ex$logdiff <- log2(diff_ex$DEFacGroup2 / diff_ex$DEFacGroup1) # true log2fo
 rowData(sim) <- diff_ex
 
 # Write to .h5ad file
-write_h5ad(sim, "output_datasets/signal_simulation.h5ad",x_mapping = "counts", mode = 'w')
+write_h5ad(sim, "output_datasets/signal_simulation_TEST.h5ad",x_mapping = "counts", mode = 'w', layers_mapping = c("counts" = "counts"))

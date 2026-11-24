@@ -36,7 +36,7 @@ adpb = ADPBulk(adata, ['Batch',label], use_raw=False) # Aggregate on batch and i
 pb_matrix = adpb.fit_transform() # Pseudobulks by finding combinations between batch and label and sums counts of all cells
 pb_meta = adpb.get_meta()
 
-# Save counts and metadat atogether
+# Save counts and metadata together
 pb_meta.index = pb_matrix.index
 pb_adata = ad.AnnData(X=pb_matrix,obs=pb_meta)
 

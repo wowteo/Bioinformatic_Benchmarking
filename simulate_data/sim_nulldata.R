@@ -3,9 +3,11 @@ library(splatter)
 library(scater)
 library(anndataR)
 
+set.seed(1)
+
 # Simulate the null dataset 
 simulate_null <- splatSimulate(
-    batchCells = 1000, # 1 batch of 1000 cells
+    batchCells = c(200,200,200,200,200), # 5 batch of 200 cells
     nGenes = 2000,
     method = "single", # single group of cells 
     seed = 1,
