@@ -1,0 +1,4 @@
+Total True Negatives & Average: 36046,1802
+Total True Positives & Average: 3020,151
+Total False Negatives & Average: 903,45
+Total False Positive & Average: 31,1
