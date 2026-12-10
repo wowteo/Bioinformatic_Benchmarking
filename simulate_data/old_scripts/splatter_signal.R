@@ -9,7 +9,7 @@ set.seed(1)
 params <- newSplatParams(
     nGenes = 2000,
     batchCells = c(200,200,200,200,200), # 5 batches of 200 cells
-    group.prob = c(0.5,0.5), # two groups, each with 50% of the cells
+    group.prob = c(0.5,0.5), # 2 groups with 50% of cells
 
     # parameters for the artificial signal
 
