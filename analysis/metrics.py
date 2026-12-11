@@ -25,7 +25,6 @@ with open('confusion_metrics.txt','w') as f:
         precision = tp / (tp + fp)
         recall = tp /(tp + fn)
 
-        
 
         f.write(f' Accuracy: {accuracy:.4f}, Precision: {precision:.4f}, Recall:{recall:.4f}, Tool: {os.path.basename(dataset)[:-16]}\n')
 
