@@ -32,11 +32,11 @@ DeSeq2 will be imported via Python script.
 ```
 
 
-To run DESeq2, run `deseq2_inmoose_test/deseq2_im.py` in the command line.
+To run DESeq2, run `deseq2_inmoose_test/deseq2_DE_test.py` in the command line.
 ```
-python deseq2_inmoose_test/deseq2_im.py
+python deseq2_DE_test.py -i ../simulate_data/output_datasets/null_data_pseudobulked/ -o output/null_output/ -l random_label
 ```
-This will take input data from `simulate_data/output_datasets/pseudobulked_null.h5ad` output the data to deseq2_inmoose_test.
+This will take input data from `simulate_data/output_datasets/null_data_pseudobulked` output the data to `output/null_output`.
 
 
 ### limma-voom
@@ -48,11 +48,11 @@ Limma-voom is imported from pylimma via Python script.
 >>> from pylimma import voom
 ```
 
-To run Limma-voom, run `pylimma_test/pylimma_voom_test.py` in the command line.
+To run Limma-voom, run `pylimma_test/pylimma_DE_test.py` in the command line.
 ```
-python pylimma_test/pylimma_voom_test.py
+python pylimma_DE_test.py -i ../simulate_data/output_datasets/null_data_pseudobulked/ -o output/null_output/ -l random_label
 ```
-This will take input data from `simulate_data/output_datasets/pseudobulked_null.h5ad` output the data to `/pylimma_results`
+This will take input data from `simulate_data/output_datasets/null_data_pseudobulked` output the data to `output/null_output/`
 
 
 ### edgeR
@@ -62,12 +62,12 @@ Edgepy can be imported via Python script.
 ```
 >>> import inmoose.edgepy as edgepy
 ```
-To run edgeR, run edgepy_DE.py through the command line.
+To run edgePy, run edgepy_DE.py through the command line.
 ```
-python edgepy_inmoose_test/edgepy_DE.py
+python edgepy_DE_test.py -i ../simulate_data/output_datasets/null_data_pseudobulked/ -o output/null_output/ -l random_label
 ```
 
-This will take the input file `simulate_data/output_datasets/pseudobulked_null.h5ad` and output the differential expression testing as `edgepy_results/edgepy_null_results.tsv`.
+This will take the input files from  `simulate_data/output_datasets/null_data_pseudobulked/` and output the differential expression testing as in `edgepy_results/output/`.
 
 ### Scanpy
 [Scanpy](https://scanpy.scverse.org/en/stable/) is a toolkit, which includes differential gene expression analysis, designed for single cell data. Scanpy's differential gene expression analysis can be performed using different algorithms, which can be changed by using the method parameter. For this benchmarking we will be testing the default 't-test_overestim_var', and the Wilcoxon rank sum algorithms.
@@ -77,11 +77,11 @@ Scanpy can be installed via the command line.
 pip install scanpy
 ```
 
-To run Scanpy, run `scanpy_DE.py` in the command line.
+To run Scanpy, run `scanpy_DE_test.py` in the command line.
 ```
-python scanpy_test/scanpy_DE.py
+python scan_DE_test.py -i ../simulate_data/output_datasets/null_data/ -o output/null_output/ -l random_label
 ```
-This will take input data from `simulate_data/output_datasets/null_data.h5ad` output the data to `/scanpy_results`
+This will take input data from `simulate_data/output_datasets/null_data/` output the data to `/output/null_output`
 
 ## Simulating data
 ### Splatter
@@ -91,23 +91,13 @@ For this benchmarking, we used simulated data to assess accuracy. The data was s
 To run Splatter, use the various R scripts in `/simulate_data`
 
 ```
-Rscript simulate_data/sim_nulldata.R
-Rscript simulate_data/pseudobulk.py
+Rscript simulate_data/sim_null.R
+python mass_pseudobulk.py -i output_datasets/null_data -o output_datasets/null_data_pseudobulked/ -l random_label 
 ```
-The first command outputs to `output_datasets/null_data.h5ad`, a simulated null dataset formatted in AnnData. The second pseudobulks this file and outputs to `output_datasets/pseudobulked_null_data.h5ad`.
+The first command outputs 20 files to `output_datasets/null_data/`, a simulated null dataset formatted in AnnData. The second pseudobulks all files in this folder and outputs to `output_datasets/null_data/`.
 
 ### ADP Bulk
 Some of the tools we use work better when single cell data is pseudobulked. To accomplish this, we used the Python package [ADP Bulk](https://github.com/noamteyssier/adpbulk), which works for Anndata. The code used to pseudobulk data is available in the folder "simulate_data".
-
-### Workflow
-```mermaid
-flowchart TD
-    A[Splatter] --> C{Pseudobulk}
-    A[Splatter] --> B[Scanpy]
-    C --> D[DESeq2]
-    C --> E[EdgePy]
-    C --> F[pylimma-voom]
-```
 
 ## Environment 
 ### Python 
@@ -125,6 +115,7 @@ Install these packages through the R console.
 ```
 renv::restore()
 ```
+
 
 ## Benchmarking Time and Space Complexity
 Time and space complexity was logged manually by tracking the wall-clock time and maximum RAM from each run using "/usr/bin/time -v". The logged datapoints were graphed in Microsoft Excel.
