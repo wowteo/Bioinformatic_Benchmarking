@@ -132,8 +132,8 @@ Time and space complexity was logged manually by tracking the wall-clock time an
 ## Decision Tree
 ```mermaid
 flowchart TD
-    A[Differential Gene Expression Analysis] -Prioritizng Speed-> C{Pseudobulk}
-    A[Differential Gene Expression Analysis] -Prioritizing Ease of Use-> B[Scanpy]
-    C -Precision-> D[DESeq2]
-    C -Recall-> E[EdgePy]
+    A[Differential Gene Expression Analysis] -- Prioritizng Speed --> C{Pseudobulk}
+    A[Differential Gene Expression Analysis] -- Prioritizing Ease of Use --> B[Scanpy]
+    C -- Precision --> D[DESeq2]
+    C -- Recall --> E[EdgePy]
 ```
