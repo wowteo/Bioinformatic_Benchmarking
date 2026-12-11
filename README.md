@@ -129,5 +129,11 @@ renv::restore()
 ## Benchmarking Time and Space Complexity
 Time and space complexity was logged manually by tracking the wall-clock time and maximum RAM from each run using "/usr/bin/time -v". The logged datapoints were graphed in Microsoft Excel.
 
-
-
+## Decision Tree
+```mermaid
+flowchart TD
+    A[Differential Gene Expression Analysis] -Prioritizng Speed-> C{Pseudobulk}
+    A[Differential Gene Expression Analysis] -Prioritizing Ease of Use-> B[Scanpy]
+    C -Precision-> D[DESeq2]
+    C -Recall-> E[EdgePy]
+```
