@@ -44,7 +44,7 @@ for h5ads in files:
     if 'counts' in adata.layers:
         adata.X = adata.layers['counts'].copy() # Matrix holds raw counts
 
-    adpb = ADPBulk(adata, ['Batch',label], use_raw=False) # Aggregate on batch and inputted label to one sample per batch
+    adpb = ADPBulk(adata, ['Batch',label], use_raw=False) # Aggregate on batch and inputted label to one sample per batch-group
     pb_matrix = adpb.fit_transform() # Pseudobulks by finding combinations between batch and label and sums counts of all cells
     pb_meta = adpb.get_meta()
 

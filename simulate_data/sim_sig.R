@@ -6,7 +6,7 @@ library(anndataR)
 
 seeds <- 1:20
 
-# Generate 5 different null datasets with seeds 1-5
+# Generate 20 different null datasets with seeds 1-20
 
 for (seed in seeds) {
     params <- newSplatParams(
