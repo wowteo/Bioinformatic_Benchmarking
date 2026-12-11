@@ -116,4 +116,8 @@ Install these packages through the R console.
 renv::restore()
 ```
 
+## Benchmarking Time and Space Complexity
+Time and space complexity was logged manually by tracking the wall-clock time and maximum RAM from each run using "/usr/bin/time -v". The logged datapoints were graphed in Microsoft Excel.
+
+
 
