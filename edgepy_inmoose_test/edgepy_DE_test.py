@@ -58,8 +58,8 @@ for datasets in files:
     dge_list = DGEList(counts = counts, samples = anno, group_col = label, genes = pseudobulk_adata.var)
     dge_list.estimateGLMCommonDisp(design=design) # calculate dispersion across samples to estimate noise
     dge_list.estimateGLMTagwiseDisp(design=design) # calculate individual genes dispersion estimates
-    print(getattr(dge_list, 'common_dispersion', None))
-    print(getattr(dge_list, 'tagwise_dispersion', None))
+    #print(getattr(dge_list, 'common_dispersion', None))
+    #print(getattr(dge_list, 'tagwise_dispersion', None))
     fit = dge_list.glmFit(design=design) # Fitting a model for each gene 
     lrt = glmLRT(fit) # Checks significance of groups and genes 
 
