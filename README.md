@@ -99,6 +99,16 @@ The first command outputs to `output_datasets/null_data.h5ad`, a simulated null 
 ### ADP Bulk
 Some of the tools we use work better when single cell data is pseudobulked. To accomplish this, we used the Python package [ADP Bulk](https://github.com/noamteyssier/adpbulk), which works for Anndata. The code used to pseudobulk data is available in the folder "simulate_data".
 
+### Workflow
+```mermaid
+flowchart TD
+    A[Splatter] --> C{Pseudobulk}
+    A[Splatter] --> B[Scanpy]
+    C --> D[DESeq2]
+    C --> E[EdgePy]
+    C --> F[pylimma-voom]
+```
+
 ## Environment 
 ### Python 
 We have included all the necessary package information in requirements.txt.
@@ -116,4 +126,14 @@ Install these packages through the R console.
 renv::restore()
 ```
 
+## Benchmarking Time and Space Complexity
+Time and space complexity was logged manually by tracking the wall-clock time and maximum RAM from each run using "/usr/bin/time -v". The logged datapoints were graphed in Microsoft Excel.
 
+## Decision Tree
+```mermaid
+flowchart TD
+    A[Differential Gene Expression Analysis] -- Prioritizing Speed --> C{Pseudobulk}
+    A[Differential Gene Expression Analysis] -- Prioritizing Ease of Use --> B[Scanpy]
+    C -- Precision --> D[DESeq2]
+    C -- Recall --> E[EdgePy]
+```
