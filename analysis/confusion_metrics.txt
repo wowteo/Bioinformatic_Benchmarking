@@ -1,0 +1,4 @@
+ Accuracy: 0.9565, Precision: 0.7700, Recall:0.7897, Tool: scanpy
+ Accuracy: 0.9770, Precision: 0.9934, Recall:0.7704, Tool: deseq2
+ Accuracy: 0.9530, Precision: 0.7406, Recall:0.8010, Tool: pylimma
+ Accuracy: 0.9314, Precision: 0.6058, Recall:0.8513, Tool: edgepy
